@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =========================
+       META & TITLE
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hayagriva Learning Hub</title>
+
+  <!-- =========================
+       FONTS
+  ========================== -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <!-- =========================
+       GLOBAL STYLES
+       (colors, resets, base)
+  ========================== -->
+  <style>
+    :root{
+      --primary:#007bff;     /* brand blue */
+      --primary-dark:#0056b3;
+      --accent:#ff9800;      /* accent orange */
+      --ink:#222;            /* text dark */
+      --muted:#666;
+      --card:#ffffff;
+      --surface:#f5f7fb;     /* page bg */
+      --line:#e9eef5;
+      --radius:14px;
+      --shadow:0 8px 20px rgba(0,0,0,0.08);
+      --shadow-strong:0 16px 30px rgba(0,0,0,0.12);
+      --nav-height:68px;
+    }
+
+    /* Reset-ish */
+    *,*::before,*::after{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:'Roboto',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:var(--surface);
+      line-height:1.6;
+    }
+    img{ max-width:100%; display:block; }
+    a{ color:inherit; text-decoration:none; }
+    h1,h2,h3{ font-family:'Poppins', sans-serif; margin:0 0 12px; }
+    p{ margin:0 0 14px; }
+    section{ padding:72px 20px; scroll-margin-top: calc(var(--nav-height) + 12px); }
+    .container{ max-width:1150px; margin:0 auto; }
+
+    /* ===== NAVBAR ===== */
+    nav{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter:saturate(1.2) blur(6px);
+      background:rgba(255,255,255,0.85);
+      border-bottom:1px solid var(--line);
+      height:var(--nav-height);
+    }
+    .nav-inner{
+      height:100%; display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:0 20px; max-width:1150px; margin:0 auto;
+    }
+    .logo{
+      font-family:'Poppins',sans-serif; font-weight:700; letter-spacing:.3px;
+      color:var(--primary);
+    }
+    .nav-links{ display:flex; gap:18px; align-items:center; }
+    .nav-links a{
+      font-weight:600; color:var(--ink); padding:8px 10px; border-radius:10px;
+      transition: color .25s ease, background-color .25s ease;
+    }
+    .nav-links a:hover{ color:var(--primary); background:#eef5ff; }
+    .hamburger{ display:none; background:none; border:0; font-size:28px; line-height:1; }
+
+    /* ===== HERO ===== */
+    .hero{
+      position:relative; min-height:72vh;
+      display:grid; place-items:center; text-align:center; color:#fff;
+      background: url('images/hero.jpg') center/cover no-repeat;
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0; background:linear-gradient(
+        180deg, rgba(0,0,0,.55), rgba(0,0,0,.35)
+      );
+    }
+    .hero-content{ position:relative; z-index:1; padding:60px 20px; }
+    .hero h1{ font-size:clamp(28px, 5vw, 48px); text-shadow:0 6px 18px rgba(0,0,0,.35); }
+    .hero p{ font-size:clamp(16px, 2.5vw, 20px); opacity:0.95; margin-top:10px; }
+    .cta-row{ margin-top:22px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:12px 18px; border-radius:12px; border:2px solid transparent;
+      font-weight:700; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+    }
+    .btn-primary{ background:var(--primary); color:#fff; box-shadow:var(--shadow); }
+    .btn-primary:hover{ background:var(--primary-dark); transform:translateY(-2px); box-shadow:var(--shadow-strong); }
+    .btn-ghost{ background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.4); }
+    .btn-ghost:hover{ background:rgba(255,255,255,.22); transform:translateY(-2px); }
+
+    /* ===== SECTIONS SHARED ===== */
+    .section-head{
+      text-align:center; margin-bottom:28px;
+    }
+    .section-eyebrow{
+      display:inline-block; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--primary); font-size:.8rem; background:#eef5ff; padding:6px 10px; border-radius:999px;
+      border:1px solid #d6e7ff;
+    }
+    .section-title{ font-size:clamp(24px, 3.6vw, 36px); margin-top:10px; }
+    .section-sub{ color:var(--muted); max-width:720px; margin:10px auto 0; }
+
+    /* ===== GRID & CARDS ===== */
+    .grid{
+      display:grid; gap:22px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .col-4{ grid-column: span 4; }
+    .col-6{ grid-column: span 6; }
+    .col-12{ grid-column: span 12; }
+
+    .card{
+      background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+      padding:22px; box-shadow:var(--shadow); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow:var(--shadow-strong); border-color:#dbe7ff; }
+
+    /* ===== PROGRAMS ===== */
+    #programs .prog-emoji{ font-size:28px; }
+    #programs h3{ margin:8px 0 6px; font-size:1.15rem; }
+    #programs p{ color:var(--muted); }
+
+    /* ===== WHY CHOOSE US ===== */
+    #why-choose .why-item{
+      display:flex; gap:12px; align-items:flex-start; padding:18px;
+      background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .tick{ color:#19a847; font-size:20px; line-height:1; margin-top:2px; }
+    .why-text{ font-weight:600; color:#2a2a2a; }
+
+    /* ===== STATS ===== */
+    #stats{
+      background:linear-gradient(180deg, #0b63d1, #007bff);
+      color:#fff;
+    }
+    .stats-wrap{
+      display:grid; gap:22px; grid-template-columns:repeat(3, 1fr);
+    }
+    .stat{
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25);
+      border-radius:var(--radius); padding:26px; text-align:center; box-shadow:var(--shadow);
+    }
+    .stat .num{ font-size:clamp(28px, 4.5vw, 44px); font-weight:800; letter-spacing:.5px; }
+    .stat .label{ opacity:.95; margin-top:6px; }
+
+    /* ===== TESTIMONIALS (Carousel) ===== */
+    #testimonials{ background:#f7f9ff; }
+    .carousel{ position:relative; max-width:760px; margin:8px auto 0; padding:0 40px; }
+    .t-item{
+      display:none; background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+      padding:26px; box-shadow:var(--shadow);
+    }
+    .t-item.active{ display:block; }
+    .t-quote{ font-size:1.06rem; color:#333; }
+    .t-author{ margin-top:12px; font-weight:700; color:var(--primary); }
+
+    .car-btn{
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
+      display:grid; place-items:center; background:#fff; box-shadow:var(--shadow);
+      cursor:pointer; user-select:none; font-size:20px; color:#333; transition: all .2s ease;
+    }
+    .car-btn:hover{ color:var(--primary); transform:translateY(-50%) scale(1.06); }
+    .car-prev{ left:0; }
+    .car-next{ right:0; }
+
+    .dots{ margin-top:16px; text-align:center; display:flex; gap:8px; justify-content:center; }
+    .dot{
+      width:10px; height:10px; border-radius:50%; background:#c9d6ea; cursor:pointer; transition: transform .2s ease, background .2s ease;
+    }
+    .dot.active{ background:var(--primary); transform:scale(1.1); }
+
+    /* ===== FOUNDER ===== */
+    #founder .founder-wrap{
+      display:grid; gap:26px; grid-template-columns: 220px 1fr; align-items:center;
+      background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+      padding:24px; box-shadow:var(--shadow);
+    }
+    .founder-photo{
+      width:220px; height:220px; border-radius:50%; object-fit:cover; box-shadow:var(--shadow-strong);
+    }
+    .founder-name{ font-size:1.6rem; color:var(--primary); }
+    .founder-line{ font-weight:700; color:#333; }
+    .founder-meta{ color:#4b4b4b; }
+    .link-inline{ color:var(--primary); font-weight:700; border-bottom:2px solid #cfe3ff; }
+    .link-inline:hover{ color:var(--primary-dark); }
+
+    /* ===== JOIN US ===== */
+    #join .card h3{ margin-bottom:6px; }
+    #join .card p{ color:var(--muted); }
+
+    /* ===== CONTACT ===== */
+    #contact .contact-list{
+      display:grid; gap:12px; max-width:680px; margin:0 auto;
+      background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+      padding:22px; box-shadow:var(--shadow);
+    }
+    .contact-row{ display:flex; gap:10px; align-items:center; }
+    .contact-label{ font-weight:700; width:92px; color:#2b2b2b; }
+    .contact-link{ display:inline-flex; align-items:center; gap:8px; color:#0077b5; font-weight:800; }
+    .contact-link img{ width:20px; height:20px; display:inline-block; }
+
+    /* ===== FOOTER ===== */
+    footer{
+      background:#0b63d1; color:#eaf3ff; padding:22px 20px; border-top:1px solid #0a58ae;
+    }
+    .foot-inner{
+      max-width:1150px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+    }
+    .foot-links{ display:flex; gap:14px; font-weight:700; }
+    .foot-links a{ color:#eaf3ff; opacity:.9; }
+    .foot-links a:hover{ opacity:1; text-decoration:underline; }
+
+    /* ===== REVEAL ON SCROLL (tiny, classy) ===== */
+    .reveal{ opacity:0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.show{ opacity:1; transform:none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 980px){
+      .nav-links{ display:none; }      /* hide links → show hamburger */
+      .hamburger{ display:block; }
+      .nav-open .nav-links{
+        position:absolute; top:var(--nav-height); left:0; right:0;
+        display:flex; flex-direction:column; gap:10px; padding:16px 20px;
+        background:#fff; border-bottom:1px solid var(--line);
+      }
+    }
+    @media (max-width: 860px){
+      .stats-wrap{ grid-template-columns:1fr; }
+      #founder .founder-wrap{ grid-template-columns:1fr; text-align:center; }
+      .founder-photo{ margin:0 auto; }
+    }
+    @media (max-width: 720px){
+      .grid{ grid-template-columns: 1fr; }
+      .col-4,.col-6,.col-12{ grid-column:1 / -1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+  <nav id="top">
+    <div class="nav-inner">
+      <div class="logo">Hayagriva Learning Hub</div>
+      <button class="hamburger" aria-label="Toggle navigation" id="navToggle">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#programs">Programs</a>
+        <a href="#why-choose">Why Choose Us</a>
+        <a href="#stats">Stats</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#founder">Founder</a>
+        <a href="#join">Join Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================
+       HERO
+  ========================== -->
+  <header class="hero" id="home">
+    <div class="hero-content reveal">
+      <h1>Unlock Creativity with Coding</h1>
+      <p>Fun, interactive, and engaging coding classes for kids aged 11–17.</p>
+      <div class="cta-row">
+        <a href="#programs" class="btn btn-primary">Explore Programs</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       PROGRAMS
+  ========================== -->
+  <section id="programs">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Programs</span>
+        <h2 class="section-title">What We Teach</h2>
+        <p class="section-sub">Beginner-friendly courses that make coding feel creative, not scary.</p>
+      </div>
+
+      <div class="grid reveal">
+        <div class="col-4">
+          <article class="card">
+            <div class="prog-emoji" aria-hidden="true">🐱</div>
+            <h3>Scratch Programming</h3>
+            <p>Build games and animations using visual blocks—perfect for first-time coders.</p>
+          </article>
+        </div>
+
+        <div class="col-4">
+          <article class="card">
+            <div class="prog-emoji" aria-hidden="true">🐍</div>
+            <h3>Python Basics</h3>
+            <p>Write real code, solve problems, and automate small tasks the fun way.</p>
+          </article>
+        </div>
+
+        <div class="col-4">
+          <article class="card">
+            <div class="prog-emoji" aria-hidden="true">🤖</div>
+            <h3>AI for Kids</h3>
+            <p>Discover the exciting world of Artificial Intelligence and explore smart tech safely.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       WHY CHOOSE US
+  ========================== -->
+  <section id="why-choose">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Why Choose Us</span>
+        <h2 class="section-title">Learning that Sticks</h2>
+        <p class="section-sub">Short attention spans? We’ve met them. That’s why our curriculum is hands-on and project-based.</p>
+      </div>
+
+      <div class="grid reveal">
+        <div class="col-6">
+          <div class="why-item">
+            <div class="tick">✔</div>
+            <div class="why-text">Future-ready skills for children</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="why-item">
+            <div class="tick">✔</div>
+            <div class="why-text">Interactive, engaging curriculum</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="why-item">
+            <div class="tick">✔</div>
+            <div class="why-text">Project-based, fun learning environment</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="why-item">
+            <div class="tick">✔</div>
+            <div class="why-text">Builds creativity, logic, and problem-solving</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       STATS (animated)
+  ========================== -->
+  <section id="stats">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow" style="background:rgba(255,255,255,.15); color:#fff; border-color:rgba(255,255,255,.3);">Impact</span>
+        <h2 class="section-title">Numbers We’re Proud Of</h2>
+        <p class="section-sub" style="color:#e8f1ff;">The counters below animate when you scroll here. Yes, it’s satisfying.</p>
+      </div>
+
+      <div class="stats-wrap reveal">
+        <div class="stat">
+          <div class="num" data-target="85">0</div>
+          <div class="label">Students Taught</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-target="110">0</div>
+          <div class="label">Projects Built</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-target="10">0</div>
+          <div class="label">Expert Mentors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       TESTIMONIALS (carousel)
+  ========================== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Testimonials</span>
+        <h2 class="section-title">What Parents Say</h2>
+        <p class="section-sub">We didn’t bribe them. Much.</p>
+      </div>
+
+      <div class="carousel reveal" aria-roledescription="carousel">
+        <button class="car-btn car-prev" aria-label="Previous testimonial" id="tPrev">‹</button>
+        <button class="car-btn car-next" aria-label="Next testimonial" id="tNext">›</button>
+
+        <article class="t-item active" role="group" aria-roledescription="slide" aria-label="1 of 3">
+          <p class="t-quote">“My child loves the coding classes! He’s learning while having fun.”</p>
+          <div class="t-author">—  Honey</div>
+        </article>
+
+        <article class="t-item" role="group" aria-roledescription="slide" aria-label="2 of 3">
+          <p class="t-quote">“The teachers are amazing. My daughter built her first game in Scratch!”</p>
+          <div class="t-author">— Rajesh Sharma</div>
+        </article>
+
+        <article class="t-item" role="group" aria-roledescription="slide" aria-label="3 of 3">
+          <p class="t-quote">“Great introduction to coding. Highly recommend for young learners.”</p>
+          <div class="t-author">— Md.Azhar</div>
+        </article>
+
+        <div class="dots" id="tDots" aria-label="Select testimonial">
+          <span class="dot active" data-index="0" aria-label="Go to slide 1"></span>
+          <span class="dot" data-index="1" aria-label="Go to slide 2"></span>
+          <span class="dot" data-index="2" aria-label="Go to slide 3"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       FOUNDER
+  ========================== -->
+  <section id="founder">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Founder</span>
+        <h2 class="section-title">Meet Our Founder</h2>
+        <p class="section-sub">Real person. Real MBA. Real LinkedIn.</p>
+      </div>
+
+      <div class="founder-wrap reveal">
+        <img src="images/founder-ceo.jpg" alt="Taraka Mani Deepak Nersu, Founder & CEO" class="founder-photo" />
+        <div>
+          <h3 class="founder-name">Taraka Mani Deepak Nersu</h3>
+          <p class="founder-line">Founder, Hayagriva Learning Hub</p>
+          <p class="founder-meta">💡 Passionate about education and technology, working to empower kids aged 11–17 with coding and digital skills.</p>
+          <p class="founder-meta">🎓 MBA, University of London (London, UK)</p>
+          <p class="founder-meta">🔗 <a class="link-inline" href="https://www.linkedin.com/in/taraka-mani-deepak/" target="_blank" rel="noopener">Connect on LinkedIn</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       JOIN US
+  ========================== -->
+  <section id="join">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Join Us</span>
+        <h2 class="section-title">Be Part of the Journey</h2>
+        <p class="section-sub">Whether you’re a learner, mentor, or partner, there’s a seat for you at our table. We have snacks (metaphorically).</p>
+      </div>
+
+      <div class="grid reveal">
+        <div class="col-4">
+          <article class="card">
+            <h3>Students & Parents</h3>
+            <p>Interested in coding programs? Start with our beginner-friendly tracks and grow from there.</p>
+          </article>
+        </div>
+        <div class="col-4">
+          <article class="card">
+            <h3>Mentors</h3>
+            <p>From education or technology sectors? Help us guide the next generation of builders.</p>
+          </article>
+        </div>
+        <div class="col-4">
+          <article class="card">
+            <h3>Collaborators</h3>
+            <p>Partner with us to expand access, co-create workshops, or sponsor student projects.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Demo Class -->
+<!-- Free Demo Class -->
+<section id="demo" style="background:#f9f9f9; padding:60px 20px;">
+  <h2 style="text-align:center; font-size:2rem; margin-bottom:20px;">
+    <i class="fas fa-calendar-check" style="color:#0077b5; margin-right:10px;"></i>
+    Book a Free Demo Class
+  </h2>
+  <p style="text-align:center; max-width:700px; margin:0 auto 40px;">
+    🎉 Parents, give your child a chance to experience our fun and interactive sessions. 
+    Book a <strong>1-hour free demo class</strong> and see how we spark creativity with coding!
+  </p>
+
+  <div style="max-width:800px; margin:auto; background:white; padding:20px; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.1);">
+    <!-- Replace THIS iframe with your actual Google Form embed code -->
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdhajsdMc52fhByXtZFOfzNaO2E3Z401L2iFDSqiMnlUAbZag/viewform?embedded=true" 
+            width="100%" 
+            height="250" 
+            frameborder="0" 
+            marginheight="0" 
+            marginwidth="0" 
+            style="border:none; border-radius:12px; overflow:hidden;">
+    </iframe>
+  </div>
+</section>
+
+
+  <!-- =========================
+       CONTACT
+  ========================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Contact</span>
+        <h2 class="section-title">Let’s Talk</h2>
+        <p class="section-sub">Questions, partnerships, or compliments about our impeccable taste—send them our way.</p>
+      </div>
+
+      <div class="contact-list reveal">
+        <div class="contact-row">
+          <div class="contact-label">Email</div>
+          <div><a href="mailto:hayagrivalearninghub@zohomail.in" class="link-inline">hayagrivalearninghub@zohomail.in</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">Phone</div>
+          <div><a href="tel:+919160033969" class="link-inline">+91 91600 33969</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-label">LinkedIn</div>
+          <div>
+            <a class="contact-link" href="https://www.linkedin.com/company/hayagriva-learning-hub/?viewAsMember=true" target="_blank" rel="noopener">
+              <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn icon"/>
+              Visit our LinkedIn Page
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer>
+    <div class="foot-inner">
+      <div>© 2025 Hayagriva Learning Hub. All rights reserved.</div>
+      <div class="foot-links">
+        <a href="#programs">Programs</a>
+        <a href="#why-choose">Why Us</a>
+        <a href="#founder">Founder</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       SCRIPTS (carousel, counters, reveals, nav)
+  ========================== -->
+  <script>
+    /* ---------- Mobile nav toggle ---------- */
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+    const nav      = document.querySelector('nav');
+
+    navToggle?.addEventListener('click', () => {
+      nav.classList.toggle('nav-open');
+    });
+
+    // Close nav after clicking link (mobile)
+    navLinks?.querySelectorAll('a').forEach(a=>{
+      a.addEventListener('click', ()=> nav.classList.remove('nav-open'));
+    });
+
+    /* ---------- Testimonials Carousel ---------- */
+    const slides = Array.from(document.querySelectorAll('.t-item'));
+    const dots   = Array.from(document.querySelectorAll('.dot'));
+    const prev   = document.getElementById('tPrev');
+    const next   = document.getElementById('tNext');
+
+    let tIndex = 0;
+    let auto   = setInterval(()=> goTo(tIndex+1), 5000);
+
+    function goTo(i){
+      tIndex = (i + slides.length) % slides.length;
+      slides.forEach((s,idx)=> s.classList.toggle('active', idx===tIndex));
+      dots.forEach((d,idx)=> d.classList.toggle('active', idx===tIndex));
+    }
+    function resetAuto(){
+      clearInterval(auto);
+      auto = setInterval(()=> goTo(tIndex+1), 5000);
+    }
+
+    prev?.addEventListener('click', ()=>{ goTo(tIndex-1); resetAuto(); });
+    next?.addEventListener('click', ()=>{ goTo(tIndex+1); resetAuto(); });
+    dots.forEach(d=> d.addEventListener('click', (e)=>{
+      const idx = +e.currentTarget.getAttribute('data-index');
+      goTo(idx); resetAuto();
+    }));
+
+    /* ---------- Stats Counter (on reveal) ---------- */
+    const counters = document.querySelectorAll('.num');
+    let countersStarted = false;
+
+    function animateCounters(){
+      if (countersStarted) return;
+      countersStarted = true;
+
+      counters.forEach(num=>{
+        const target = +num.dataset.target;
+        const duration = 1200; // ms
+        const start = 0;
+        const t0 = performance.now();
+
+        function tick(now){
+          const p = Math.min((now - t0) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+          const val = Math.floor(start + (target - start) * eased);
+          num.textContent = val.toString();
+          if (p < 1) requestAnimationFrame(tick);
+          else num.textContent = target.toString();
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    /* ---------- Reveal on scroll (IntersectionObserver) ---------- */
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          // if stats section revealed → start counters
+          if(entry.target.closest('#stats')) animateCounters();
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    reveals.forEach(el=> io.observe(el));
+  </script>
+</body>
+</html>
